@@ -1,0 +1,146 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Checkout | Aayafily Rhythm Hub</title>
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Checkout</h3>
+        <p class="text-muted small">Complete your purchase securely</p>
+    </div>
+
+    <form method="POST" id="checkout-form">
+        {% csrf_token %}
+
+        <!-- hidden payment id -->
+        <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+
+        <div class="row g-4">
+
+            <!-- LEFT -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+
+                        <h5 class="fw-semibold mb-3">Shipping Details</h5>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small">Full Name</label>
+                                <input type="text" name="full_name" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small">Mobile</label>
+                                <input type="text" name="mobile" class="form-control" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label small">Address</label>
+                                <textarea name="address" class="form-control" rows="3" required></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small">City</label>
+                                <input type="text" name="city" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small">Pincode</label>
+                                <input type="text" name="pincode" class="form-control" required>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+
+                        <h5 class="fw-semibold mb-3">Order Summary</h5>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ product.Image.url }}"
+                                 width="70" class="rounded">
+                            <div class="ms-3">
+                                <p class="mb-0 fw-semibold">{{ product.Name }}</p>
+                                <small class="text-muted">{{ product.Brand }}</small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span>Price</span>
+                            <span>₹ {{ product.Price }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span>Delivery</span>
+                            <span class="text-success">FREE</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span class="text-success">₹ {{ product.Price }}</span>
+                        </div>
+
+                        <!-- PAY BUTTON -->
+                        <div class="d-grid mt-4">
+                            <button type="button"
+                                    id="pay-btn"
+                                    class="btn btn-success fw-semibold">
+                                Pay ₹ {{ product.Price }}
+                            </button>
+                        </div>
+
+                        <p class="text-muted small text-center mt-2">
+                            🔒 Secure Payment · Easy Returns
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<button id="rzp-button" class="btn btn-success w-100">
+    Pay ₹ {{ product.Price }}
+</button>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "Aayafily Rhythm Hub",
+    "description": "Order Payment",
+    "order_id": "{{ razorpay_order_id }}",
+    "handler": function (response){
+        window.location.href = "{% url 'Order_Success' %}";
+    }
+};
+var rzp1 = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+ /* WRAPPER */
+.product-wrapper {
+    max-width: 850px;          /* ⬅ smaller width */
+    margin: 25px auto;
+    background: #fff;
+    padding: 20px;             /* ⬅ less padding */
+    display: flex;
+    gap: 25px;                 /* ⬅ less gap */
+    border-radius: 6px;
+}
+
+/* IMAGE */
+.image-box img {
+    width: 260px;              /* ⬅ smaller image */
+    border-radius: 6px;
+}
+
+/* DETAILS */
+.details-box {
+    flex: 1;
+}
+
+.product-name {
+    font-size: 20px;           /* ⬅ smaller heading */
+    margin-bottom: 4px;
+}
+
+.brand {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.rating {
+    font-size: 13px;
+    color: #f59e0b;
+    margin-bottom: 10px;
+}
+
+.rating .count {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* PRICE */
+.price-box {
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.mrp {
+    font-size: 13px;
+    margin-left: 6px;
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+.discount {
+    font-size: 13px;
+    margin-left: 6px;
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* DELIVERY */
+.delivery {
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.delivery.success {
+    color: #16a34a;
+}
+
+.delivery.danger {
+    color: #dc2626;
+}
+
+/* BUTTONS */
+.actions {
+    margin-top: 18px;
+}
+
+.btn-buy,
+.btn-cart {
+    padding: 8px 16px;         /* ⬅ smaller buttons */
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.btn-buy {
+    background-color: #2563eb;
+    color: #fff;
+    margin-right: 10px;
+}
+
+.btn-cart {
+    background-color: #16a34a;
+    color: #fff;
+}
+
+.btn-buy:hover {
+    background-color: #1e40af;
+}
+
+.btn-cart:hover {
+    background-color: #15803d;
+}

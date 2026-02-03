@@ -1,0 +1,73 @@
+{% extends 'Base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}
+<title>Register</title>
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center align-items-center">
+
+        <div class="col-lg-9 col-md-11">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="row g-0">
+
+                    <!-- LEFT IMAGE SECTION -->
+                    <div class="col-md-6 d-none d-md-block"
+                         style="background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
+                                background-size: cover;
+                                background-position: center;">
+                    </div>
+
+                    <!-- RIGHT REGISTER FORM -->
+                    <div class="col-md-6 p-4 p-lg-5 bg-body-secondary">
+
+                        <div class="text-center mb-4">
+                            <img src="{% static 'images/Aayalogo.png' %}" height="62" alt="Aayafily">
+                        </div>
+
+                        <h5 class="fw-bold mb-3">Create Account</h5>
+                        <p class="text-muted mb-4">
+                            Fill in the details to create your account.
+                        </p>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {{ form|crispy }}
+
+                            <div class="d-grid mt-3">
+                                <button type="submit"
+                                        class="btn btn-warning btn-lg fw-semibold">
+                                    Register
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="mb-1 small">Already have an account?</p>
+                            <a href="{% url 'Login' %}"
+                               class="btn btn-outline-warning w-100">
+                                Sign In
+                            </a>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="{% url 'Home' %}"
+                               class="small text-decoration-none">
+                                ← Return to Store
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

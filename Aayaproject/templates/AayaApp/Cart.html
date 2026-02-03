@@ -1,0 +1,132 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}
+<title>My Cart</title>
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'AayaApp/cart.css' %}">
+
+<div class="container my-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Shopping Cart</h4>
+            <p class="text-muted small mb-0">
+                Review your items before checkout
+            </p>
+        </div>
+        <a href="" class="btn btn-outline-primary btn-sm">
+            - Back Now Page
+        </a>
+
+        <a href="{% url 'Shop' %}" class="btn btn-outline-primary btn-sm">
+            + Add More Products
+        </a>
+    </div>
+
+    <!-- CART ITEMS -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            {% for item in cart_items %}
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+
+                    <div class="row align-items-center g-3">
+
+                        <!-- IMAGE -->
+                        <div class="col-md-2 text-center">
+                            <img src="{{ item.product.Image.url }}"
+                                 alt="{{ item.product.Name }}"
+                                 class="img-fluid rounded"
+                                 style="max-height:90px;">
+                        </div>
+
+                        <!-- DETAILS -->
+                        <div class="col-md-6">
+                            <h6 class="fw-semibold mb-1">
+                                {{ item.product.Name }}
+                            </h6>
+                            <p class="text-muted small mb-1">
+                                Brand: {{ item.product.Brand }}
+                            </p>
+
+                            <div class="small">
+                                ⭐ {{ item.product.Rating }}
+                                <span class="text-muted">
+                                    ({{ item.product.Rating_count }} ratings)
+                                </span>
+                            </div>
+
+                            {% if item.product.Free_delivery %}
+                                <p class="text-success small mb-0">
+                                    ✔ Free delivery
+                                </p>
+                            {% else %}
+                                <p class="text-danger small mb-0">
+                                    ✖ Delivery charges apply
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="col-md-2 text-center">
+                            <div class="fw-bold text-success">
+                                ₹ {{ item.product.Price }}
+                            </div>
+                            <div class="text-muted text-decoration-line-through small">
+                                ₹ {{ item.product.Original_price }}
+                            </div>
+                            <span class="badge bg-danger small">
+                                {{ item.product.Discount_percent }}% OFF
+                            </span>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="col-md-2 text-center">
+
+<!--                            <div class="small mb-2">-->
+<!--                                Qty: {{ item.quantity }}-->
+<!--                            </div>-->
+
+                            <div class="d-grid gap-2">
+
+                                <a href="{% url 'Buynow' item.product.id %}"
+                                   class="btn btn-success btn-sm">
+                                    Buy Now
+                                </a>
+
+                                <a href="{% url 'Removecart' item.id %}"
+                                   class="btn btn-outline-danger btn-sm"
+                                   onclick="return confirm('Remove this item from cart?');">
+                                    Remove
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+                <div class="text-center py-5">
+                    <h5 class="text-muted">Your cart is empty 🛒</h5>
+                    <a href="{% url 'Shop' %}" class="btn btn-primary btn-sm mt-3">
+                        Continue Shopping
+                    </a>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "StaffApp/staff_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Customer Orders</h1>
+        <p>All orders placed by customers</p>
+    </header>
+
+    <!-- COUNT -->
+    <section class="stats mb-4">
+        <div class="stat-card">
+            <span>Total Customer Orders</span>
+            <h3 class="fw-bold">{{ total_orders }}</h3>
+        </div>
+    </section>
+
+    <!-- ORDERS TABLE -->
+    <section class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Mobile</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th>Pincode</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.product.Name }}</td>
+                        <td>₹ {{ order.price }}</td>
+                        <td>{{ order.mobile }}</td>
+                        <td>{{ order.address|truncatechars:25 }}</td>
+                        <td>{{ order.city }}</td>
+                        <td>{{ order.pincode }}</td>
+                        <td>{{ order.order_date|date:"d M Y" }}</td>
+                        <td>
+                            {% if order.is_paid %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-muted text-center">No customer orders found</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'Base.html' %}
+
+{% load static %}
+{% block title %}<title>
+  Services  | Aayafily Rhythm</title>
+{% endblock %}
+{% block content %}
+
+
+
+    <link rel="stylesheet" href="{% static 'AayaApp/Services.css' %}">
+
+<body>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Our Services</h1>
+        <p>Everything you need to create, perform, and record music</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-wrapper">
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Musical Instruments Sales</h3>
+                <p>
+                    Explore a wide range of guitars, keyboards, drums, and orchestral instruments from trusted global brands.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Pro Audio & Studio Gear</h3>
+                <p>
+                    Studio monitors, microphones, interfaces, mixers, and production tools for home and professional studios.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Instrument Setup & Repairs</h3>
+                <p>
+                    Precision setup, tuning, repairs, and maintenance services to ensure flawless performance.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Jamroom & Studio Access</h3>
+                <p>
+                    Fully equipped jamrooms and recording studios designed for rehearsals, practice, and sessions.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Learning & Community</h3>
+                <p>
+                    Workshops, tutorials, and a vibrant community platform for musicians and audio professionals.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span class="accent-line"></span>
+                <h3>Customer Support & Warranty</h3>
+                <p>
+                    Reliable support, easy returns, and extended warranty coverage for complete peace of mind.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+{% endblock %}

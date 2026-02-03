@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %} Music Store{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'AayaApp/home.css' %}">
+    <link rel="stylesheet" href="{% static 'AayaApp/Shop.css' %}">
+    <link rel="stylesheet" href="{% static 'AuthApp/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'authApp/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'AayaApp/product.css' %}">
+    <style>
+        body {
+         padding-top: 90px; /* info bar + navbar */
+         }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const videos = document.querySelectorAll(".video-player");
+
+            // One video play at a time
+            videos.forEach(video => {
+                video.addEventListener("play", () => {
+                    videos.forEach(v => {
+                        if (v !== video) {
+                            v.pause();
+                            v.currentTime = 0;
+                        }
+                    });
+                });
+            });
+
+            // Stop all videos on scroll
+            window.addEventListener("scroll", () => {
+                videos.forEach(video => {
+                    video.pause();
+                });
+            });
+
+        });
+        </script>
+
+
+
+</head>
+<body>
+<!-- 🔹 TOP SCROLLING INFO BAR (BOOTSTRAP ONLY) -->
+<div class="bg-dark py-0 fixed-top">
+    <div id="topNotice" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner text-center">
+
+            <div class="carousel-item active">
+                <span class="fw-semibold">
+                    No Cost EMI is available on cart value of Rs. 5,999/- and above
+                </span>
+            </div>
+
+            <div class="carousel-item">
+                <span class="fw-semibold">
+                    Additional Exclusive Cashback offers from leading banks!
+                </span>
+            </div>
+
+            <div class="carousel-item">
+                <span class="fw-semibold">
+                    T&C Apply | Shop Now
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MAIN NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top"
+     style="top:25px; padding:6px 0;">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand d-flex align-items-center py-0" href="{% url 'Home' %}">
+            <img src="{% static 'images/Aayalogo.png' %}" height="32" alt="Aayafily">
+        </a>
+
+        <!-- TOGGLER -->
+        <button class="navbar-toggler py-1" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto fw-semibold small">
+                <li class="nav-item"><a class="nav-link py-1" href="{% url 'Home' %}">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle py-1" href="#" data-bs-toggle="dropdown">
+                        Musical Category
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'HAcounstic' %}">Guitars</a></li>
+                        <li><a class="dropdown-item" href="{% url 'HDrums' %}">Drums</a></li>
+                        <li><a class="dropdown-item" href="{% url 'Home1' %}">Keyboards</a></li>
+                        <li><a class="dropdown-item" href="{% url 'HPiano' %}">Pianos</a></li>
+                        <li><a class="dropdown-item" href="{% url 'HViolin' %}">Violin</a></li>
+                        <li><a class="dropdown-item" href="{% url 'HSoundbar' %}">Soundabar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link py-1" href="{% url 'Service' %}">Services</a></li>
+                <li class="nav-item"><a class="nav-link py-1" href="{% url 'About' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link py-1" href="{% url 'Contact' %}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link py-1" href="{% url 'Shop' %}">Shop</a></li>
+            </ul>
+
+            <!-- ICONS -->
+            <div class="d-flex align-items-center gap-2">
+
+            {% if user.is_authenticated %}
+                Hello {{ user.username }}<a class="btn btn-outline-warning btn-sm d-flex align-items-center" href="{% url 'logout' %}">
+                    Logout
+                 <a href="{% url 'Profile' %}" class="btn btn-link  text-dark bi bi-person fs-5">
+            {% else %}
+                <a class="btn btn-outline-warning btn-sm" href="{% url 'Register' %}">
+                    Register
+                </a>
+
+                <a class="btn btn-outline-dark btn-sm" href="{% url 'Login' %}">Login</a>
+
+                </a>
+            {% endif %}
+               <a class="bi bi-heart fs-6 "></a>
+                <a href="{% url 'cart' %}" class="bi bi-bag fs-6"></a>
+
+          </div>
+
+     </div>
+    </div>
+    </div>
+</nav>
+
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+<footer class="bg-dark text-light pt-4 mt-auto">
+    <div class="container text-center">
+
+        <div class="row justify-content-center gy-4">
+
+            <div class="col-md-3">
+                <h6 class="small fw-semibold">Services & Support</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'Contact' %}" class="text-secondary text-decoration-none">Contact Us</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">FAQ</a></li>
+                    <li><a href="{% url 'Shipping' %}" class="text-secondary text-decoration-none">Shipping Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="small fw-semibold">Store Information</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'About' %}" class="text-secondary text-decoration-none">About Us</a></li>
+                    <li><a href="{% url 'Return' %}" class="text-secondary text-decoration-none">Return Policy</a></li>
+                    <li><a href="{% url 'Privacy' %}" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="{% url 'Careers' %}" class="text-secondary text-decoration-none">Careers</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+
+<!--                <h6 class="small fw-semibold">Connect With Us</h6>-->
+                <img src="{% static 'images/Aayalogo.png' %}" height="72" alt="Aayafily">
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                    <a href="https://www.facebook.com" class="text-secondary"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/" class="text-secondary"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.twitter.com/" class="text-secondary"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.youtube.com/" class="text-secondary"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-3">
+
+        <p class="small text-secondary mb-0 pb-1">
+            © 2026 <strong>Aayafily Rhythm Hub</strong> | All Rights Reserved
+        </p>
+
+    </div>
+</footer>
+
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

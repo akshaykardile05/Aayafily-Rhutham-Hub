@@ -1,0 +1,298 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}<title>Home</title>{% endblock %}
+
+{% block content %}
+        <div id="homeSlider" class="carousel slide" data-bs-ride="carousel">
+
+
+    <!-- INDICATORS -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="4"></button>
+
+    </div>
+
+
+    <!-- SLIDES -->
+    <div class="carousel-inner">
+
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <a href="{% url 'Home1' %}">
+                <img src="{% static 'images/Home/366.png' %}"
+                     class="d-block w-100"
+                     alt="Slide 1">
+            </a>
+        </div>
+
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <a href="{% url 'HAcounstic' %}">
+                <img src="{% static 'images/Home/377.png' %}"
+                     class="d-block w-100"
+                     alt="Slide 2">
+            </a>
+        </div>
+
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <a href="{% url 'HPiano' %}">
+                     <img src="{% static 'images/Home/388.png' %}"
+                     class="d-block w-100"
+                     alt="Slide 3">
+            </a>
+        </div>
+
+        <div class="carousel-item">
+            <a href="{% url 'HAcounstic' %}">
+                     <img src="{% static 'images/Home/399.png' %}"
+                     class="d-block w-100"
+                     alt="Slide 3">
+            </a>
+        </div>
+
+        <div class="carousel-item">
+            <a href="{% url 'HViolin' %}">
+                     <img src="{% static 'images/Home/400.png' %}"
+                     class="d-block w-100"
+                     alt="Slide 3">
+            </a>
+        </div>
+
+
+
+
+    </div>
+
+
+    <!-- CONTROLS -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+
+    <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+
+</div>
+    <!-- HERO SECTION -->
+     <div class="container my-5">
+
+    <!-- ================= SHOP THE FAVORITES ================= -->
+    <h4 class="text-center fw-bold mb-4">SHOP THE FAVORITES!</h4>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- Card 1 -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card border-0 shadow">
+                <a href="{% url 'HAcounstic' %}"><img src="{% static 'images/Home/HAcounstic.png' %}"
+                     class="card-img-top" alt="Acoustic Guitar"></a>
+                <div class="card-body bg-dark text-white text-center">
+                    <small class="fw-bold">ACOUSTIC GUITARS</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card border-0 shadow">
+               <a href="{% url 'Home1' %}"> <img src="{% static 'images/Home/Home1.png' %}"
+                     class="card-img-top" alt="Keyboard"></a>
+                <div class="card-body bg-dark text-white text-center">
+                    <small class="fw-bold">KEYBOARDS</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card border-0 shadow">
+                <a href="{% url 'HPiano' %}"><img src="{% static 'images/Home/HPiano.png' %}"
+                     class="card-img-top" alt="Piano"></a>
+                <div class="card-body bg-dark text-white text-center">
+                    <small class="fw-bold">PIANOS</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card border-0 shadow">
+                <a href="{% url 'HViolin' %}"><img src="{% static 'images/Home/HViolin.png' %}"
+                     class="card-img-top" alt="Violin"></a>
+                <div class="card-body bg-dark text-white text-center">
+                    <small class="fw-bold">VIOLINS</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card border-0 shadow">
+                <a href="{% url 'HSoundbar' %}"> <img src="{% static 'images/Home/HSoundbar.png' %}"
+                     class="card-img-top" alt="Sound Bar"></a>
+                <div class="card-body bg-dark text-white text-center">
+                    <small class="fw-bold">SOUND <br> BARS</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= WATCH AND BUY ================= -->
+<div class="container my-5">
+
+    <h4 class="text-center fw-bold mb-4">WATCH AND BUY</h4>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-3 col-sm-6 d-flex justify-content-center">
+            <div class="card shadow border-0 p-2">
+                <video class="video-player" width="200" height="330" controls>
+                    <source src="{% static 'y1.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 d-flex justify-content-center">
+            <div class="card shadow border-0 p-2">
+                <video class="video-player" width="200" height="330" controls>
+                    <source src="{% static 'y2.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 d-flex justify-content-center">
+            <div class="card shadow border-0 p-2">
+                <video class="video-player" width="200" height="330" controls>
+                    <source src="{% static 'y3.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 d-flex justify-content-center">
+            <div class="card shadow border-0 p-2">
+                <video class="video-player" width="200" height="330" controls>
+                    <source src="{% static 'y4.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+    <!-- CATEGORY TITLE -->
+    <div class="section-title">
+        <hr>
+
+         <h4 class="text-center fw-bold mb-4">Explore By Category</h4>
+        <hr>
+    </div>
+
+    <!-- CATEGORY SECTION -->
+    <section class="categories">
+
+        <div class="category">
+            <a href="{% url 'Home1' %}"> <img src="{% static 'images/Home/411.png' %}" alt="Electric Guitar"></a>
+            <p>Keyboard Instruments</p>
+        </div>
+
+        <div class="category">
+           <a href="{% url 'HAcounstic' %}"> <img src="{% static 'images/Home/422.png' %}" alt="Guiters"></a>
+            <p>Guitars</p>
+        </div>
+
+        <div class="category">
+           <a href="{% url 'HPiano' %}"><img src="{% static 'images/Home/433.png' %}" alt="digital pianos"></a>
+            <p>Digital Pianos</p>
+        </div>
+
+        <div class="category">
+           <a href="{% url 'HViolin' %}"> <img src="{% static 'images/Home/444.png' %}" alt="Violins"></a>
+               <p>Violins</p>
+        </div>
+
+    </section>
+
+<!-- WHY BAJAOO -->
+<div class="section-title">
+    <hr>
+    <h4 class="text-center fw-bold mb-4">Why Aayafily</h4>
+
+    <hr>
+</div>
+
+<section class="why">
+
+    <div class="why-card">
+        <h4>Fast, FREE Shipping</h4>
+        <p>On almost all products</p>
+    </div>
+
+    <div class="why-card">
+        <h4>4% Cashback</h4>
+        <p>On all purchases</p>
+    </div>
+
+    <div class="why-card">
+        <h4>Free Lifetime Support</h4>
+        <p>We’re always here to help</p>
+    </div>
+
+    <div class="why-card">
+        <h4>2-Year Warranty</h4>
+        <p>Focus on the music</p>
+    </div>
+
+    <div class="why-card">
+        <h4>Easy Payments</h4>
+        <p>EMI & credit options</p>
+    </div>
+
+</section>
+
+    <section class="about-section">
+        <h2>Discover the Best Musical Instruments with Aayafily</h2>
+
+        <div class="about-content">
+            <p>At Aayafily, we offer more than just musical instruments; we provide a gateway to creativity and excellence with high-quality gear that inspires musicians of all levels. Our collection features instruments from the finest brands, ensuring unmatched performance and durability. With a deep commitment to quality and innovation, we support musicians by providing top-tier products, expert advice, and seamless shopping experiences.</p>
+            <p>By collaborating with leading brands and music communities, we ensure that our instruments and gear meet professional standards while remaining accessible to aspiring artists. Each product reflects our passion for music and dedication to providing the best for our customers. Whether you're a beginner or a seasoned performer, Aayafily has the perfect instrument to fuel your musical journey.</p>
+            <p>With a customer-centric approach, we provide fast and secure delivery, excellent after-sales support, and competitive prices to make your shopping experience hassle-free. At Aayafily, we don’t just sell instruments; we empower musicians to bring their creativity to life.</p>
+
+
+        </div>
+    </section>
+
+    <section class="search-section">
+        <h3>Popular Searches</h3>
+        <p class="search-links">
+            Electric Guitars | Acoustic Guitars | Keyboards & Pianos | Drums & Percussion |
+            Studio Recording Equipment | Audio Interfaces | Microphones | DJ Equipment |
+            Music Production Gear | PA Systems | Guitar Accessories | Bass Guitars |
+            Ukuleles | Synthesizers | MIDI Controllers | Digital Pianos |
+            Music Mixing Consoles | Wireless Microphones | Live Sound Equipment |
+            Professional Audio Gear
+        </p>
+    </section>
+
+
+
+</body>
+</html>
+{% endblock %}

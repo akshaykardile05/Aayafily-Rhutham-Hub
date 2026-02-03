@@ -1,0 +1,97 @@
+{% extends "Base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}
+<title>Login</title>
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center align-items-center">
+
+        <div class="col-lg-9 col-md-11">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="row g-0">
+
+                    <!-- LEFT IMAGE SECTION -->
+                    <div class="col-md-6 d-none d-md-block"
+                         style="background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
+                                background-size: cover;
+                                background-position: center;">
+                    </div>
+
+                    <!-- RIGHT LOGIN FORM -->
+                    <div class="col-md-6 p-4 p-lg-5 bg-body-secondary">
+
+                        <!-- Messages -->
+                        {% if messages %}
+                            {% for msg in messages %}
+                                <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">
+                                    {{ msg }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <div class="text-center mb-4">
+                            <img src="{% static 'images/Aayalogo.png' %}" height="62" alt="Aayafily">
+                        </div>
+
+                        <h5 class="fw-bold mb-2">Sign in or create account</h5>
+                        <p class="text-muted mb-4">
+                            Please enter your username and password.
+                        </p>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <input type="text"
+                                       class="form-control"
+                                       name="username"
+                                       placeholder="Username"
+                                       required>
+                            </div>
+
+                            <div class="mb-2">
+                                <input type="password"
+                                       class="form-control"
+                                       name="password"
+                                       placeholder="Password"
+                                       required>
+                            </div>
+
+                            <div class="text-end mb-3">
+                                <a href="{% url 'forget' %}" class="small text-decoration-none">
+                                    Forgot password?
+                                </a>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-warning w-100 fw-semibold py-2 mb-3">
+                                Sign In
+                            </button>
+
+                            <a href="{% url 'Register' %}"
+                               class="btn btn-outline-warning w-100">
+                                Create account
+                            </a>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <a href="{% url 'Home' %}" class="small text-decoration-none">
+                                ← Return to Store
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
