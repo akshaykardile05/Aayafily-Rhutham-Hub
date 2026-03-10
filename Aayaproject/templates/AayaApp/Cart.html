@@ -1,10 +1,6 @@
 {% extends "Base.html" %}
 {% load static %}
-
-{% block title %}
-<title>My Cart</title>
-{% endblock %}
-
+{% block title %}My Cart{% endblock %}
 {% block content %}
 
 <link rel="stylesheet" href="{% static 'AayaApp/cart.css' %}">
@@ -19,10 +15,7 @@
                 Review your items before checkout
             </p>
         </div>
-        <a href="" class="btn btn-outline-primary btn-sm">
-            - Back Now Page
-        </a>
-
+    
         <a href="{% url 'Shop' %}" class="btn btn-outline-primary btn-sm">
             + Add More Products
         </a>
