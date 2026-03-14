@@ -127,24 +127,17 @@
                     Logout
                  <a href="{% url 'Profile' %}" class="btn btn-link  text-dark bi bi-person fs-5">
             {% else %}
-                <a class="btn btn-outline-warning btn-sm" href="{% url 'Register' %}">
-                    Register
+                <a class="btn btn-outline-warning btn-sm" href="{% url 'Register' %}">Register
                 </a>
-
                 <a class="btn btn-outline-dark btn-sm" href="{% url 'Login' %}">Login</a>
-
                 </a>
             {% endif %}
                 <a href="{% url 'cart' %}" class=" text-dark bi bi-bag fs-50"></a>
-
           </div>
-
      </div>
     </div>
     </div>
 </nav>
-
-
 <main>
     {% block content %}
     {% endblock %}
@@ -174,8 +167,6 @@
             </div>
 
             <div class="col-md-3">
-
-<!--                <h6 class="small fw-semibold">Connect With Us</h6>-->
                 <img src="{% static 'images/Aayalogo.png' %}" height="72" alt="Aayafily">
                 <div class="d-flex justify-content-center gap-3 fs-5">
                     <a href="https://www.facebook.com" class="text-secondary"><i class="bi bi-facebook"></i></a>
@@ -184,15 +175,11 @@
                     <a href="https://www.youtube.com/" class="text-secondary"><i class="bi bi-youtube"></i></a>
                 </div>
             </div>
-
         </div>
-
         <hr class="border-secondary my-3">
-
         <p class="small text-secondary mb-0 pb-1">
             © 2026 <strong>Aayafily Rhythm Hub</strong> | All Rights Reserved
         </p>
-
     </div>
 </footer>
 
