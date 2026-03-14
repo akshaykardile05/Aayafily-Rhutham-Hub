@@ -1,0 +1,83 @@
+{% extends 'Base.html' %}
+
+{% load static %}
+{% block title %} Careers | Aayafily Rhythm {% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'AayaApp/Careers.css' %}">
+
+<section class="careers-page">
+
+    <!-- HEADER -->
+    <div class="careers-header">
+        <span class="tag">JOIN OUR JOURNEY</span>
+        <h1>Careers at Aayafily Rhythm </h1>
+        <p>Turn your passion for music into a rewarding career</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="careers-content">
+
+        <!-- INTRO -->
+        <p class="intro">
+            At <strong>Aayafily Rhythm </strong>, music is more than a business — it’s a way
+            of life. We’re building a team of passionate individuals who love music,
+            technology, and creativity.
+        </p>
+
+        <!-- WHY US -->
+        <div class="why-us">
+            <h2>Why Work With Us?</h2>
+            <div class="benefits">
+                <div class="benefit">🎵 Music-driven culture</div>
+                <div class="benefit">📈 Career growth opportunities</div>
+                <div class="benefit">🤝 Supportive team environment</div>
+                <div class="benefit">💼 Competitive salary & benefits</div>
+            </div>
+        </div>
+
+        <!-- JOBS -->
+        <h2>Current Openings</h2>
+
+        <div class="job-grid">
+
+            <div class="job-card">
+                <h3>Sales Executive</h3>
+                <p class="meta">📍 Mumbai • ⏳ 1–3 Years</p>
+                <p class="desc">Handle customer interactions, product sales, and build long-term relationships.</p>
+                <span class="skills">Skills: Sales, Communication, Music Knowledge</span>
+            </div>
+
+            <div class="job-card">
+                <h3>Technical Support Engineer</h3>
+                <p class="meta">📍 Mumbai • ⏳ 2+ Years</p>
+                <p class="desc">Provide technical assistance for musical instruments and audio equipment.</p>
+                <span class="skills">Skills: Audio Gear, Troubleshooting, Support</span>
+            </div>
+
+            <div class="job-card">
+                <h3>Digital Marketing Executive</h3>
+                <p class="meta">🌍 Remote • ⏳ 1–2 Years</p>
+                <p class="desc">Manage online campaigns, SEO, and social media growth strategies.</p>
+                <span class="skills">Skills: SEO, Content, Social Media</span>
+            </div>
+
+        </div>
+
+        <!-- APPLY -->
+        <div class="apply-box">
+            <h2>How to Apply</h2>
+            <p>
+                Send your resume to <strong>support@Aayafily.com</strong> with the
+                job title in the subject line.
+            </p>
+            <div class="contact-box">
+                📧 support@Aayafily.com<br>
+                📍 Mumbai, India
+            </div>
+        </div>
+
+    </div>
+
+</section>
+{% endblock%}

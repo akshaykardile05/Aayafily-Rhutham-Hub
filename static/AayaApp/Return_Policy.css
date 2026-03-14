@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    color: #333;
+}
+
+/* PAGE */
+.policy-page {
+    padding: 55px 7%;
+}
+
+/* HEADER */
+.policy-header {
+    margin-bottom: 40px;
+}
+
+.policy-header .tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #c79a2b;
+    margin-bottom: 10px;
+}
+
+.policy-header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.policy-header p {
+    color: #666;
+    font-size: 15px;
+}
+
+/* CONTENT */
+.policy-content {
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+
+.policy-content .intro {
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.9;
+}
+
+.policy-content h2 {
+    font-size: 19px;
+    margin: 30px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid #c79a2b;
+}
+
+.policy-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.policy-content ul {
+    padding-left: 25px;
+    margin-bottom: 18px;
+}
+
+.policy-content ul li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* CONTACT BOX */
+.contact-box {
+    margin-top: 20px;
+    background: #fafafa;
+    padding: 18px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .policy-page {
+        padding: 30px 5%;
+    }
+
+    .policy-header h1 {
+        font-size: 28px;
+    }
+
+    .policy-content {
+        padding: 25px;
+    }
+}

@@ -1,0 +1,92 @@
+{% extends "StaffApp/staff_dashboard.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+
+    <div class="col-lg-8 col-md-10 ">
+
+        <!-- HEADER -->
+        <div class="mb-3">
+            <h2>Add New Product</h2>
+            <p class="text-muted">Fill all product details carefully</p>
+        </div>
+
+        <!-- FORM -->
+        <form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm ">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Brand</label>
+                    {{ form.Brand }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Name</label>
+                    {{ form.Name }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Category:</label>
+                    {{ form.Category }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Price (₹)</label>
+                    {{ form.Price }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Original Price (₹)</label>
+                    {{ form.Original_price }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Discount (%)</label>
+                    {{ form.Discount_percent }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Rating</label>
+                    {{ form.Rating }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Rating Count</label>
+                    {{ form.Rating_count }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Free Delivery</label><br>
+                    {{ form.Free_delivery }}
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Product Image</label>
+                    {{ form.Image }}
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    Save Product
+                </button>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary ms-2">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

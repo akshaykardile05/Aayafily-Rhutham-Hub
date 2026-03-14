@@ -1,0 +1,56 @@
+/* Reset */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden; /* Body scroll बंद */
+    display: flex;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0d1b2a, #1b263b);
+    color: white;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden; /* Sidebar scroll बंद */
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ddd;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    background: #ffc107;
+    color: black;
+    transform: translateX(5px);
+}
+
+/* Main Content */
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    height: 100vh;
+    overflow-y: auto; /* ✅ Only content scroll */
+    padding: 30px;
+    background: #f4f6f9;
+}
