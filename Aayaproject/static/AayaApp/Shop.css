@@ -1,0 +1,117 @@
+body {
+    background-color: #f3f3f3;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card */
+
+.product-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    height: 100%;
+    border: 1px solid #e6e6e6;
+    position: relative;
+    transition: all 0.3s ease;
+
+    /* IMPORTANT */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Push button to bottom */
+.product-card .btn-cart {
+    margin-top: auto;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+}
+
+
+/* Badge */
+.badge-deal {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #cc0c39;
+    color: white;
+    font-size: 11px;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+/* Image */
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Title */
+.product-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Rating */
+.rating {
+    font-size: 13px;
+    color: #f0ad4e;
+}
+
+.rating span {
+    color: #555;
+    font-size: 12px;
+}
+
+/* Sold text */
+.sold {
+    font-size: 12px;
+    color: #555;
+}
+
+/* Price */
+.price {
+    margin: 6px 0;
+}
+
+.current {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.mrp {
+    font-size: 12px;
+    color: #777;
+    text-decoration: line-through;
+    margin-left: 5px;
+}
+
+.off {
+    font-size: 12px;
+    color: #0a7a0a;
+    margin-left: 5px;
+}
+
+/* Delivery */
+.delivery {
+    font-size: 12px;
+}
+
+/* Button */
+.btn-cart {
+    width: 100%;
+    background: #ffd814;
+    border: 1px solid #fcd200;
+    border-radius: 20px;
+    font-size: 13px;
+    padding: 6px;
+}
+
+.btn-cart:hover {
+    background: #f7ca00;
+}

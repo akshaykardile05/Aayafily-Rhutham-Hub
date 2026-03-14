@@ -1,0 +1,80 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}
+<title>{{ product.Name }} | Product Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+    <!-- PAGE HEADING -->
+    <div class="text-center mb-4">
+        <h4 class="fw-bold">Product Details</h4>
+        <p class="text-muted small">
+            Check each product page for other buying options.
+        </p>
+    </div>
+
+    <!-- PRODUCT CARD -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="card shadow-sm border-0 p-4">
+                <div class="row g-4 align-items-center">
+
+                    <!-- IMAGE -->
+                    <div class="col-md-5 text-center">
+                        <img src="{{ product.Image.url }}" alt="{{ product.Name }}"
+                             class="img-fluid rounded" style="max-height:320px;">
+                    </div>
+
+                    <!-- DETAILS -->
+                    <div class="col-md-7">
+
+                        <h4 class="fw-bold mb-1">{{ product.Name }}</h4>
+                        <p class="text-muted small mb-2">
+                            Brand: <span class="fw-semibold">{{ product.Brand }}</span>
+                        </p>
+
+                        <!-- RATING -->
+                        <div class="mb-2 small">
+                            ⭐ {{ product.Rating }}
+                            <span class="text-muted">({{ product.Rating_count }} ratings)</span>
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="mb-3">
+                            <span class="fs-5 fw-bold text-success">₹ {{ product.Price }}
+                            </span>
+                            <span class="text-muted text-decoration-line-through ms-2">₹ {{ product.Original_price }}
+                            </span>
+                            <span class="badge bg-danger ms-2">{{ product.Discount_percent }}% OFF
+                            </span>
+                        </div>
+
+                        <!-- DELIVERY -->
+                        {% if product.Free_delivery %}
+                            <p class="text-success small mb-3">✔ Free Delivery Available</p>
+                        {% else %}
+                            <p class="text-danger small mb-3">✖ Delivery Charges Apply</p>
+                        {% endif %}
+
+                        <!-- ACTION BUTTONS (RIGHT SIDE) -->
+                        <div class="item-actions d-flex justify-content-end gap-3 mt-4">
+
+                            <a href="{% url 'Shop' %}" class="btn btn-secondary btn-sm ">Shop Now
+                            </a>
+
+                            <a href="{% url 'Addcart' product.id %}" class="btn btn-warning btn-sm fw-semibold">Add to Cart
+                            </a>
+
+                            <a href="{% url 'Buynow' product.id %}" class="btn btn-success btn-sm fw-semibold">Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

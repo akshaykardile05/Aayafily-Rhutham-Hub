@@ -1,0 +1,68 @@
+{% extends "StaffApp/staff_dashboard.html" %}
+{% load static %}
+{% block title %}Product{% endblock %}
+{% block content %}
+
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Total Products</h1>
+        <p>All products available in the store</p>
+    </header>
+
+    <!-- COUNT -->
+    <section class="stats">
+        <div class="stat-card">
+            <span>Total Products</span>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </section>
+
+    <!-- PRODUCT TABLE -->
+    <section class="mt-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Image</th>
+                            <th>Brand</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for p in products %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <img src="{{ p.Image.url }}" width="50">
+                            </td>
+                            <td>{{ p.Brand }}</td>
+                            <td>{{ p.Name }}</td>
+                            <td>₹ {{ p.Price }}</td>
+                            <td>{{ p.Discount_percent }}%</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                No products found
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

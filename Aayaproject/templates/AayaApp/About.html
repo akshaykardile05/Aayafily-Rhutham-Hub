@@ -1,0 +1,68 @@
+{% extends 'Base.html' %}
+{% load static %}
+
+{% block title %}About Us | Aayafily Rhythm {% endblock%}
+{% block content %}
+
+    <link rel="stylesheet" href="{% static 'AayaApp/About.css' %}">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-box">
+            <h1>About Aayafily Rhythm </h1>
+            <p>Crafting Sound. Inspiring Music.</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+        <div class="about-wrapper">
+
+            <div class="about-content">
+                <span class="tag">Our Story</span>
+                <h2>Music Is Our Passion</h2>
+                <p>
+                    Aayafily is a modern musical instrument platform built for
+                    musicians, learners, and creators. We bring premium instruments
+                    and elegant digital experiences together.
+                </p>
+
+                <p>
+                    From classical strings to modern electronic sounds, our goal
+                    is to help every artist find their perfect rhythm.
+                </p>
+
+                <div class="features">
+                    <div class="feature">🎸 Premium Instruments</div>
+                    <div class="feature">🎼 Trusted by Musicians</div>
+                    <div class="feature">🎧 Modern Experience</div>
+                    <div class="feature">💰 Affordable Pricing</div>
+                </div>
+            </div>
+
+            <div class="about-image">
+                <img src="{% static 'images/Home/About.png' %}" alt="Musical Instruments">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-box">
+            <h3>10K+</h3>
+            <p>Happy Musicians</p>
+        </div>
+        <div class="stat-box">
+            <h3>500+</h3>
+            <p>Instruments</p>
+        </div>
+        <div class="stat-box">
+            <h3>20+</h3>
+            <p>Brands</p>
+        </div>
+    </section>
+
+
+
+    {% endblock %}

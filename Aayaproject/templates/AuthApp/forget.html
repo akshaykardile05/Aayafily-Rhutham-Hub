@@ -1,0 +1,101 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}Forgot Password | Aayafily Rhythm{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center align-items-center">
+
+        <div class="col-lg-9 col-md-11">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="row g-0">
+
+                    <!-- LEFT IMAGE SECTION -->
+                    <div class="col-md-6 d-none d-md-block"
+                         style="background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
+                                background-size: cover;
+                                background-position: center;">
+                    </div>
+
+                    <!-- RIGHT FORM SECTION -->
+                    <div class="col-md-6 p-4 p-lg-5 bg-body-secondary">
+
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
+                            <h5 class="fw-bold">Forgot Password</h5>
+                            <p class="text-muted small">
+                                {% if show_otp %}
+                                    Enter the OTP sent to your registered email
+                                {% else %}
+                                    Enter your registered email to receive OTP
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <!-- Messages -->
+                        {% if error %}
+                            <div class="alert alert-danger text-center small">
+                                {{ error }}
+                            </div>
+                        {% endif %}
+
+                        {% if success %}
+                            <div class="alert alert-success text-center small">
+                                {{ success }}
+                            </div>
+                        {% endif %}
+
+                        <!-- FORM (LOGIC SAME) -->
+                        <form method="post">
+                            {% csrf_token %}
+
+                            {% if not show_otp %}
+                                <!-- EMAIL -->
+                                <div class="mb-3">
+                                    <input type="email"
+                                           name="email"
+                                           class="form-control"
+                                           placeholder="Enter your registered email"
+                                           required>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-warning w-100 fw-semibold py-2">
+                                    Send OTP
+                                </button>
+
+                            {% else %}
+                                <!-- OTP -->
+                                <div class="mb-3">
+                                    <input type="text"
+                                           name="otp"
+                                           class="form-control"
+                                           placeholder="Enter 4-digit OTP"
+                                           required>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-success w-100 fw-semibold py-2">
+                                    Verify OTP
+                                </button>
+                            {% endif %}
+                        </form>
+
+                        <!-- Footer -->
+                        <div class="text-center mt-4">
+                            <a href="{% url 'Login' %}" class="small text-decoration-none">
+                                ← Back to Login
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

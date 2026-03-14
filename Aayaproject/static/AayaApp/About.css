@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #eaeaea;
+}
+
+/* Hero */
+.hero {
+    height: 70vh;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), #0b0b0b),
+                url("images/music-bg.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-box {
+    text-align: center;
+    padding: 40px 60px;
+    border-radius: 16px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+}
+
+.hero-box h1 {
+    font-size: 52px;
+    color: #f5c542;
+}
+
+.hero-box p {
+    margin-top: 10px;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* About */
+.about {
+    padding: 80px 8%;
+}
+
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.tag {
+    color: #f5c542;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.about-content p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.feature {
+    background: rgba(255,255,255,0.05);
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Image */
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 10%;
+    background: #111;
+    margin-top: 60px;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 36px;
+    color: #f5c542;
+}
+
+.stat-box p {
+    margin-top: 5px;
+    color: #aaa;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 18px;
+    background: #000;
+    color: #888;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .about-wrapper {
+        flex-direction: column;
+    }
+
+    .hero-box h1 {
+        font-size: 38px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

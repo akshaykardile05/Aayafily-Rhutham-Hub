@@ -1,0 +1,82 @@
+
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard | Aayafily Rhythm Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'StaffApp/staff_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'StaffApp/manage_products.css' %}">
+    <link rel="stylesheet" href="{% static 'StaffApp/Add_product.css' %}">
+
+</head>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div>
+        <div class="logo-section text-center mb-4">
+            <a href="{% url 'Home' %}">
+                <img src="{% static 'images/Aayalogo.png' %}" height="60" alt="Aayafily">
+            </a>
+            <h5 class="mt-2">Aayafily</h5>
+        </div>
+
+        <div class="user-box text-center mb-4">
+            Hello, <strong>{{ user.username }}</strong> 👋
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'Home' %}">🏠 Home</a>
+            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+            <a href="{% url 'Manage' %}">📦 Manage Products</a>
+            <a href="{% url 'Customer' %}">👥 Customers</a>
+            <a href="{% url 'Customer_orders' %}">🛒 Customer Orders</a>
+            <a href="{% url 'StaffOrders' %}">📄 Staff Orders</a>
+
+        </nav>
+    </div>
+
+    <div class="text-center">
+        <a href="{% url 'logout' %}" class="btn btn-warning w-75">
+            Logout
+        </a>
+    </div>
+
+</aside>
+<body>
+<!-- MAIN -->
+<main class="main">
+    {% block content %}
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Staff Dashboard</h1>
+        <p>Welcome back, Staff Member</p>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat-card">
+            <span>Total Products</span>
+            <h3 class="fw-bold">{{ total_products }}</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Customers</span>
+            <h3 class="fw-bold">{{ total_customers }}</h3>
+        </div>
+
+        <div class="stat-card">
+            <span> Customers Orders</span>
+            <h3 class="fw-bold">{{ customer_orders }}</h3>
+        </div>
+
+        <div class="stat-card">
+            <span> Staff Orders</span>
+            <h3 class="fw-bold">{{ staff_orders }}</h3>
+        </div>
+    </section>
+
+{% endblock %}
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
